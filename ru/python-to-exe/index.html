@@ -154,16 +154,6 @@ pytopyx embed main.py</pre><p>Если пакета не хватает, сбо�
 </ol>
     </div>
   </div>
-
-  <div class="row">
-    <div>
-<h2>Почему не запускается программа с tkinter?</h2>
-<p>Если в ошибке написано <code>Can't find a usable init.tcl</code>, в сборку не попали файлы Tcl. Так бывает с архивом версии 2.2.1.</p>
-    </div>
-    <div>
-<p>Создайте папку <code>lib</code> рядом с <code>main.py</code>. Скопируйте в неё <code>tcl8.6</code> и <code>tk8.6</code> из папки <code>tcl</code> установленного Python 3.12. Затем соберите программу с этой папкой:</p><pre>pytopyx embed main.py --windowed --data lib</pre>
-    </div>
-  </div>
 </main>
 
 <footer>

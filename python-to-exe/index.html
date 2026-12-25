@@ -154,16 +154,6 @@ pytopyx embed main.py</pre><p>If a package is missing, the build stops and names
 </ol>
     </div>
   </div>
-
-  <div class="row">
-    <div>
-<h2>Why does a tkinter program not start?</h2>
-<p>If the error says <code>Can't find a usable init.tcl</code>, the Tcl files are missing from the build. This happens with the 2.2.1 download.</p>
-    </div>
-    <div>
-<p>Create a folder named <code>lib</code> next to <code>main.py</code>. Copy <code>tcl8.6</code> and <code>tk8.6</code> into it from the <code>tcl</code> folder of an installed Python 3.12. Then build with that folder:</p><pre>pytopyx embed main.py --windowed --data lib</pre>
-    </div>
-  </div>
 </main>
 
 <footer>
