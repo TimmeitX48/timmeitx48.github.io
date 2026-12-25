@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PytoPyx: Python to Cython converter and exe builder for Windows</title>
+<meta name="description" content="PytoPyx converts Python to Cython with automatic type inference and builds .pyx, .pyd, standalone .exe files and installers on Windows. Free, MIT license.">
+<link rel="canonical" href="https://timmeitx48.github.io/">
+<link rel="alternate" hreflang="en" href="https://timmeitx48.github.io/">
+<link rel="alternate" hreflang="ru" href="https://timmeitx48.github.io/ru/">
+<link rel="alternate" hreflang="x-default" href="https://timmeitx48.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PytoPyx">
+<meta property="og:title" content="PytoPyx: Python to Cython converter and exe builder">
+<meta property="og:description" content="Converts Python to Cython and builds .pyx, .pyd, .exe files and installers on Windows.">
+<meta property="og:url" content="https://timmeitx48.github.io/">
+<meta property="og:image" content="https://timmeitx48.github.io/img/window-en-light.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PytoPyx",
+  "description": "Converts Python to Cython with automatic type inference and builds .pyx, .pyd, standalone .exe files and installers on Windows.",
+  "url": "https://timmeitx48.github.io/",
+  "image": "https://timmeitx48.github.io/img/window-en-light.png",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows x64",
+  "inLanguage": ["en", "ru"],
+  "license": "https://github.com/TimmeitX48/PytoPyx/blob/master/LICENSE",
+  "downloadUrl": "https://github.com/TimmeitX48/PytoPyx/releases/latest",
+  "sameAs": "https://github.com/TimmeitX48/PytoPyx",
+  "author": { "@type": "Person", "name": "TimmeitX48", "url": "https://github.com/TimmeitX48" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+</head>
+<body>
+<header>
+  <strong>PytoPyx</strong>
+  <a href="https://github.com/TimmeitX48/PytoPyx#readme">Documentation</a>
+  <a href="https://github.com/TimmeitX48/PytoPyx">GitHub</a>
+</header>
+
+<main>
+  <div class="row build">
+    <div>
+      <h1>Python to Cython converter and exe builder</h1>
+      <p>PytoPyx takes a Python program, infers its types and translates it to Cython. From there it builds a Windows application, an installer or an extension module.</p>
+      <p>Free and open source under the MIT license.</p>
+      <fieldset>
+        <legend>Build type</legend>
+        <label><input type="radio" name="mode" id="exe" checked> Application (.exe)</label>
+        <label><input type="radio" name="mode" id="setup"> Installer (.exe)</label>
+        <label><input type="radio" name="mode" id="pyd"> Extension module (.pyd)</label>
+        <label><input type="radio" name="mode" id="pyx"> Cython source (.pyx)</label>
+      </fieldset>
+    </div>
+    <div class="results">
+      <section class="exe">
+        <h2>Application</h2>
+        <pre>pytopyx embed main.py</pre>
+        <p>A folder you can copy to a computer without Python.</p>
+        <table><tbody>
+          <tr><th scope="row">main.exe</th><td>application</td></tr>
+          <tr><th scope="row">_libs\</th><td>dependencies</td></tr>
+          <tr><th scope="row">python312.dll</th><td>Python interpreter</td></tr>
+          <tr><th scope="row">python312.zip</th><td>standard library</td></tr>
+        </tbody></table>
+      </section>
+      <section class="setup">
+        <h2>Installer</h2>
+        <pre>pytopyx embed main.py --mode setup</pre>
+        <p>The same application, plus one file that installs it.</p>
+        <table><tbody>
+          <tr><th scope="row">main-setup.exe</th><td>installer</td></tr>
+          <tr><th scope="row">setup.iss</th><td>Inno Setup script</td></tr>
+        </tbody></table>
+      </section>
+      <section class="pyd">
+        <h2>Extension module</h2>
+        <pre>pytopyx build example.py</pre>
+        <p>A compiled module. Load it with a normal <code>import example</code>.</p>
+        <table><tbody>
+          <tr><th scope="row">example.pyd</th><td>compiled module</td></tr>
+        </tbody></table>
+      </section>
+      <section class="pyx">
+        <h2>Cython source</h2>
+        <pre>pytopyx example.py example.pyx</pre>
+        <p>Source code you can read and edit. This step needs no C compiler.</p>
+        <table><tbody>
+          <tr><th scope="row">example.pyx</th><td>Cython source</td></tr>
+          <tr><th scope="row">example.log</th><td>which types were inferred, and why</td></tr>
+        </tbody></table>
+      </section>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <h2>How does PytoPyx convert Python to Cython?</h2>
+      <p>It reads the syntax tree of your code and works out which variables can have a C type. Then it adds the Cython declarations for them. Anything it is not sure about stays a normal Python object.</p>
+<pre>def sum_indices(n):
+    total = 0.0
+    for i in range(n):
+        total += float(i)
+    return total</pre>
+    </div>
+    <div>
+      <h2>Result</h2>
+      <p>PytoPyx added the two highlighted lines. The code was not changed by hand.</p>
+<pre>def sum_indices(n):
+<mark>    cdef double total</mark>
+<mark>    cdef Py_ssize_t i</mark>
+    total = 0.0
+    for i in range(n):
+        total += float(i)
+    return total</pre>
+      <p class="muted">Generated comments are left out.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <h2>How much faster is the compiled code?</h2>
+      <p>It depends on the code. Loops over numbers gain the most. A program that spends its time inside libraries such as NumPy gains nothing.</p>
+      <p>The function above, called with <code>n = 10,000,000</code>, went from 0.59 to 0.008 seconds and returned the same result.</p>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th scope="col">Code</th><th scope="col">Speedup</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">The example above</th><td>about 70 times</td></tr>
+          <tr><th scope="row">Loop over local floats</th><td>54 times</td></tr>
+          <tr><th scope="row">Method calls on an annotated class</th><td>6 times</td></tr>
+          <tr><th scope="row">Loops over integers</th><td>about 2 times</td></tr>
+          <tr><th scope="row">Mostly library calls</th><td>none</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Python 3.12 and gcc. The example was measured on a Ryzen 5 5500, best of 7 runs.</p>
+    </div>
+  </div>
+
+  <div class="shot">
+    <figure>
+      <picture>
+        <source srcset="/img/window-en-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="/img/window-en-light.png" width="1608" height="1065" loading="lazy" alt="PytoPyx window: entry point, build type and resources on the left, the files of the finished build on the right">
+      </picture>
+      <figcaption class="muted">Everything can be done in the window. The command line does the same.</figcaption>
+    </figure>
+  </div>
+
+  <div class="row">
+    <div>
+      <h2>What do you need to run it?</h2>
+      <ul>
+        <li>64-bit Windows. The downloads include Python 3.12 and Cython.</li>
+        <li>A C compiler for .exe and .pyd. Unpack <a href="https://github.com/skeeto/w64devkit/releases/latest">w64devkit</a> to <code>C:\w64devkit</code> and PytoPyx finds it. Visual Studio Build Tools with C++ work too.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Download</h2>
+      <table><tbody>
+        <tr><th scope="row">pytopyx-gui-…-win64.zip</th><td>program with a window</td></tr>
+        <tr><th scope="row">pytopyx-…-win64.zip</th><td>command line</td></tr>
+      </tbody></table>
+      <p>Unpack the archive and run the .exe inside. Each archive is about 34 MB.</p>
+      <p><a href="https://github.com/TimmeitX48/PytoPyx/releases/latest">Open the latest release on GitHub</a></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <a href="/ru/" lang="ru" hreflang="ru">Русский</a>
+  <p>Windows x64, MIT license</p>
+  <a class="button" href="https://github.com/TimmeitX48/PytoPyx/releases/latest">Download</a>
+</footer>
+</body>
+</html>

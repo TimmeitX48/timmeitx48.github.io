@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PytoPyx: конвертер Python в Cython и сборка exe для Windows</title>
+<meta name="description" content="PytoPyx переводит Python в Cython, сам выводит типы и собирает .pyx, .pyd, автономный .exe или установщик для Windows. Бесплатно, лицензия MIT.">
+<link rel="canonical" href="https://timmeitx48.github.io/ru/">
+<link rel="alternate" hreflang="en" href="https://timmeitx48.github.io/">
+<link rel="alternate" hreflang="ru" href="https://timmeitx48.github.io/ru/">
+<link rel="alternate" hreflang="x-default" href="https://timmeitx48.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PytoPyx">
+<meta property="og:title" content="PytoPyx: конвертер Python в Cython и сборка exe">
+<meta property="og:description" content="Переводит Python в Cython и собирает .pyx, .pyd, .exe или установщик для Windows.">
+<meta property="og:url" content="https://timmeitx48.github.io/ru/">
+<meta property="og:image" content="https://timmeitx48.github.io/img/window-ru-light.png">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PytoPyx",
+  "description": "Переводит Python в Cython с автоматическим выводом типов и собирает .pyx, .pyd, автономный .exe или установщик для Windows.",
+  "url": "https://timmeitx48.github.io/ru/",
+  "image": "https://timmeitx48.github.io/img/window-ru-light.png",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows x64",
+  "inLanguage": ["en", "ru"],
+  "license": "https://github.com/TimmeitX48/PytoPyx/blob/master/LICENSE",
+  "downloadUrl": "https://github.com/TimmeitX48/PytoPyx/releases/latest",
+  "sameAs": "https://github.com/TimmeitX48/PytoPyx",
+  "author": { "@type": "Person", "name": "TimmeitX48", "url": "https://github.com/TimmeitX48" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+</head>
+<body>
+<header>
+  <strong>PytoPyx</strong>
+  <a href="https://github.com/TimmeitX48/PytoPyx/blob/master/README_ru.md">Документация</a>
+  <a href="https://github.com/TimmeitX48/PytoPyx">GitHub</a>
+</header>
+
+<main>
+  <div class="row build">
+    <div>
+      <h1>Конвертер Python в Cython и сборка exe</h1>
+      <p>PytoPyx берёт программу на Python, выводит типы и переводит её в Cython. Из результата он собирает приложение для Windows, установщик или модуль расширения.</p>
+      <p>Бесплатно, с открытым исходным кодом, лицензия MIT.</p>
+      <fieldset>
+        <legend>Тип сборки</legend>
+        <label><input type="radio" name="mode" id="exe" checked> Приложение (.exe)</label>
+        <label><input type="radio" name="mode" id="setup"> Установщик (.exe)</label>
+        <label><input type="radio" name="mode" id="pyd"> Модуль расширения (.pyd)</label>
+        <label><input type="radio" name="mode" id="pyx"> Исходный код Cython (.pyx)</label>
+      </fieldset>
+    </div>
+    <div class="results">
+      <section class="exe">
+        <h2>Приложение</h2>
+        <pre>pytopyx embed main.py</pre>
+        <p>Папка, которую можно перенести на компьютер без Python.</p>
+        <table><tbody>
+          <tr><th scope="row">main.exe</th><td>приложение</td></tr>
+          <tr><th scope="row">_libs\</th><td>зависимости</td></tr>
+          <tr><th scope="row">python312.dll</th><td>интерпретатор Python</td></tr>
+          <tr><th scope="row">python312.zip</th><td>стандартная библиотека</td></tr>
+        </tbody></table>
+      </section>
+      <section class="setup">
+        <h2>Установщик</h2>
+        <pre>pytopyx embed main.py --mode setup</pre>
+        <p>То же приложение и один файл, который его устанавливает.</p>
+        <table><tbody>
+          <tr><th scope="row">main-setup.exe</th><td>установщик</td></tr>
+          <tr><th scope="row">setup.iss</th><td>сценарий Inno Setup</td></tr>
+        </tbody></table>
+      </section>
+      <section class="pyd">
+        <h2>Модуль расширения</h2>
+        <pre>pytopyx build example.py</pre>
+        <p>Скомпилированный модуль. Подключается обычным <code>import example</code>.</p>
+        <table><tbody>
+          <tr><th scope="row">example.pyd</th><td>скомпилированный модуль</td></tr>
+        </tbody></table>
+      </section>
+      <section class="pyx">
+        <h2>Исходный код Cython</h2>
+        <pre>pytopyx example.py example.pyx</pre>
+        <p>Код, который можно прочитать и поправить. Компилятор C для этого не нужен.</p>
+        <table><tbody>
+          <tr><th scope="row">example.pyx</th><td>исходный код Cython</td></tr>
+          <tr><th scope="row">example.log</th><td>какие типы выведены и почему</td></tr>
+        </tbody></table>
+      </section>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <h2>Как PytoPyx переводит Python в Cython?</h2>
+      <p>Он читает синтаксическое дерево кода и определяет, каким переменным подходит тип C. Для них он добавляет объявления Cython. Всё, в чём он не уверен, остаётся обычным объектом Python.</p>
+<pre>def sum_indices(n):
+    total = 0.0
+    for i in range(n):
+        total += float(i)
+    return total</pre>
+    </div>
+    <div>
+      <h2>Результат</h2>
+      <p>Две выделенные строки добавил PytoPyx. Вручную код не менялся.</p>
+<pre>def sum_indices(n):
+<mark>    cdef double total</mark>
+<mark>    cdef Py_ssize_t i</mark>
+    total = 0.0
+    for i in range(n):
+        total += float(i)
+    return total</pre>
+      <p class="muted">Созданные комментарии здесь опущены.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <h2>Насколько быстрее работает код?</h2>
+      <p>Зависит от кода. Больше всего выигрывают циклы с числами. Программа, которая в основном вызывает библиотеки вроде NumPy, быстрее не станет.</p>
+      <p>Функция из примера при <code>n = 10 000 000</code> выполнялась 0,59 секунды, а после сборки 0,008. Результат совпал.</p>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th scope="col">Код</th><th scope="col">Ускорение</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Пример выше</th><td>примерно в 70 раз</td></tr>
+          <tr><th scope="row">Цикл с локальными float</th><td>в 54 раза</td></tr>
+          <tr><th scope="row">Методы класса с аннотациями</th><td>в 6 раз</td></tr>
+          <tr><th scope="row">Циклы с целыми числами</th><td>примерно в 2 раза</td></tr>
+          <tr><th scope="row">В основном вызовы библиотек</th><td>нет</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Python 3.12 и gcc. Пример измерен на Ryzen 5 5500, лучший из 7 запусков.</p>
+    </div>
+  </div>
+
+  <div class="shot">
+    <figure>
+      <picture>
+        <source srcset="/img/window-ru-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="/img/window-ru-light.png" width="1608" height="1065" loading="lazy" alt="Окно PytoPyx: слева точка входа, тип сборки и ресурсы, справа файлы готовой сборки">
+      </picture>
+      <figcaption class="muted">Всё можно сделать в окне. Командная строка умеет то же самое.</figcaption>
+    </figure>
+  </div>
+
+  <div class="row">
+    <div>
+      <h2>Что нужно для работы?</h2>
+      <ul>
+        <li>64-битная Windows. Python 3.12 и Cython уже входят в архивы.</li>
+        <li>Компилятор C для .exe и .pyd. Распакуйте <a href="https://github.com/skeeto/w64devkit/releases/latest">w64devkit</a> в <code>C:\w64devkit</code>, и PytoPyx его найдёт. Подойдёт и Visual Studio Build Tools с C++.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Скачать</h2>
+      <table><tbody>
+        <tr><th scope="row">pytopyx-gui-…-win64.zip</th><td>программа с окном</td></tr>
+        <tr><th scope="row">pytopyx-…-win64.zip</th><td>командная строка</td></tr>
+      </tbody></table>
+      <p>Распакуйте архив и запустите .exe из него. Каждый архив весит около 34 МБ.</p>
+      <p><a href="https://github.com/TimmeitX48/PytoPyx/releases/latest">Открыть последний релиз на GitHub</a></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <a href="/" lang="en" hreflang="en">English</a>
+  <p>Windows x64, лицензия MIT</p>
+  <a class="button" href="https://github.com/TimmeitX48/PytoPyx/releases/latest">Скачать</a>
+</footer>
+</body>
+</html>
