@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to compile a Python file to .pyd on Windows | PytoPyx</title>
+<meta name="description" content="Compile a .py file into a .pyd extension module on Windows with one command, import it like a normal module and check how much faster it runs.">
+<link rel="canonical" href="https://timmeitx48.github.io/py-to-pyd/">
+<link rel="alternate" hreflang="en" href="https://timmeitx48.github.io/py-to-pyd/">
+<link rel="alternate" hreflang="ru" href="https://timmeitx48.github.io/ru/py-to-pyd/">
+<link rel="alternate" hreflang="x-default" href="https://timmeitx48.github.io/py-to-pyd/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PytoPyx">
+<meta property="og:title" content="How to compile a Python file to .pyd on Windows | PytoPyx">
+<meta property="og:description" content="Compile a .py file into a .pyd extension module on Windows with one command, import it like a normal module and check how much faster it runs.">
+<meta property="og:url" content="https://timmeitx48.github.io/py-to-pyd/">
+<meta property="og:image" content="https://timmeitx48.github.io/img/window-en-light.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "PytoPyx",
+      "item": "https://timmeitx48.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": ".py to .pyd",
+      "item": "https://timmeitx48.github.io/py-to-pyd/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <strong><a href="/">PytoPyx</a></strong>
+  <a href="/python-to-exe/">Python to exe</a>
+  <a href="/py-to-pyd/" aria-current="page">.py to .pyd</a>
+  <a href="https://github.com/TimmeitX48/PytoPyx#readme">Documentation</a>
+  <a href="https://github.com/TimmeitX48/PytoPyx">GitHub</a>
+</header>
+
+<main>
+  <div class="row">
+    <div>
+<h1>How to compile a Python file to .pyd</h1>
+<p>Run <code>pytopyx build example.py</code>. PytoPyx translates the file to Cython, compiles it and writes <code>build\example.pyd</code>. There is no <code>setup.py</code> to write.</p>
+<p>A .pyd is a compiled Python module for Windows. You import it like a .py file.</p>
+    </div>
+    <div>
+<pre>pytopyx build example.py</pre><table><tbody>
+<tr><th scope="row">example.pyd</th><td>compiled module</td></tr>
+</tbody></table>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>1. Install PytoPyx and a compiler</h2>
+<p>Download <a href="https://github.com/TimmeitX48/PytoPyx/releases/latest">pytopyx-…-win64.zip</a> and unpack it. Add the folder to PATH, or type the full path to <code>pytopyx.exe</code>.</p>
+<p>Unpack <a href="https://github.com/skeeto/w64devkit/releases/latest">w64devkit</a> for x64 to <code>C:\w64devkit</code>. Visual Studio Build Tools with C++ work too.</p>
+    </div>
+    <div>
+<p>Check that the compiler is found.</p><pre>pytopyx compilers
+
+* [gcc] MinGW-w64 gcc 16.1.0: C:\w64devkit\bin\gcc.exe</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>2. Choose what to compile</h2>
+<p>Take the module where your program spends its time in its own loops and calculations. Code that mostly calls libraries will not get faster.</p>
+    </div>
+    <div>
+<p>For example, <code>example.py</code>:</p><pre>def sum_indices(n):
+    total = 0.0
+    for i in range(n):
+        total += float(i)
+    return total</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>3. Build and import it</h2>
+<p>Put the .pyd next to the program that uses it. If <code>example.py</code> is in the same folder, Python loads the .pyd.</p>
+    </div>
+    <div>
+<pre>pytopyx build example.py</pre><pre>import example
+
+print(example.sum_indices(10))  # 45.0</pre><p>With <code>n = 10,000,000</code> this function takes 0.008 seconds instead of 0.59.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Which Python can load the file?</h2>
+<p>The downloaded PytoPyx builds for 64-bit Python 3.12. It does not work on Linux or macOS, because .pyd is a Windows format.</p>
+    </div>
+    <div>
+<h2>Does the code behave the same?</h2>
+<p>PytoPyx trusts annotations such as <code>x: float</code> and uses them for speed. Python itself ignores them. Add <code>--exact</code> to ignore them here too. The result is slower.</p><pre>pytopyx build example.py --exact</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Can I edit the Cython code first?</h2>
+<p>Yes. Translate the file, change the .pyx and build that.</p>
+    </div>
+    <div>
+<pre>pytopyx example.py example.pyx
+pytopyx build example.pyx</pre>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <a href="/ru/py-to-pyd/" lang="ru" hreflang="ru">Русский</a>
+  <p>Windows x64, MIT license</p>
+  <a class="button" href="https://github.com/TimmeitX48/PytoPyx/releases/latest">Download</a>
+</footer>
+</body>
+</html>

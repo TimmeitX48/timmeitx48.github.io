@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to convert Python to exe on Windows | PytoPyx</title>
+<meta name="description" content="Turn a Python script into a Windows .exe that runs without Python: compiler, build command, data files, PyPI packages, hidden console and installer.">
+<link rel="canonical" href="https://timmeitx48.github.io/python-to-exe/">
+<link rel="alternate" hreflang="en" href="https://timmeitx48.github.io/python-to-exe/">
+<link rel="alternate" hreflang="ru" href="https://timmeitx48.github.io/ru/python-to-exe/">
+<link rel="alternate" hreflang="x-default" href="https://timmeitx48.github.io/python-to-exe/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PytoPyx">
+<meta property="og:title" content="How to convert Python to exe on Windows | PytoPyx">
+<meta property="og:description" content="Turn a Python script into a Windows .exe that runs without Python: compiler, build command, data files, PyPI packages, hidden console and installer.">
+<meta property="og:url" content="https://timmeitx48.github.io/python-to-exe/">
+<meta property="og:image" content="https://timmeitx48.github.io/img/window-en-light.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "PytoPyx",
+      "item": "https://timmeitx48.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Python to exe",
+      "item": "https://timmeitx48.github.io/python-to-exe/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <strong><a href="/">PytoPyx</a></strong>
+  <a href="/python-to-exe/" aria-current="page">Python to exe</a>
+  <a href="/py-to-pyd/">.py to .pyd</a>
+  <a href="https://github.com/TimmeitX48/PytoPyx#readme">Documentation</a>
+  <a href="https://github.com/TimmeitX48/PytoPyx">GitHub</a>
+</header>
+
+<main>
+  <div class="row">
+    <div>
+<h1>How to convert Python to exe on Windows</h1>
+<p>Install a C compiler, run <code>pytopyx embed main.py</code> and copy the <code>dist</code> folder. The other computer does not need Python.</p>
+<p>The result is a folder, and the .exe needs the files next to it. To hand out a single file, build an installer (step 6).</p>
+    </div>
+    <div>
+<pre>pytopyx embed main.py</pre><table><tbody>
+<tr><th scope="row">main.exe</th><td>your program</td></tr>
+<tr><th scope="row">_libs\</th><td>libraries it uses</td></tr>
+<tr><th scope="row">python312.dll</th><td>Python interpreter</td></tr>
+<tr><th scope="row">python312.zip</th><td>standard library</td></tr>
+</tbody></table>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>1. Install PytoPyx and a compiler</h2>
+<p>Download <a href="https://github.com/TimmeitX48/PytoPyx/releases/latest">pytopyx-…-win64.zip</a> and unpack it. Add the folder to PATH, or type the full path to <code>pytopyx.exe</code>.</p>
+<p>Unpack <a href="https://github.com/skeeto/w64devkit/releases/latest">w64devkit</a> for x64 to <code>C:\w64devkit</code>. If you already have Visual Studio Build Tools with C++, you can skip this.</p>
+    </div>
+    <div>
+<p>Check that the compiler is found. The star marks the one that will be used.</p><pre>pytopyx compilers
+
+* [gcc] MinGW-w64 gcc 16.1.0: C:\w64devkit\bin\gcc.exe</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>2. Build the program</h2>
+<p>Pass the file you normally start. PytoPyx follows its imports and adds your other modules by itself.</p>
+    </div>
+    <div>
+<pre>pytopyx embed main.py
+.\dist\main.exe</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>3. Add images and data files</h2>
+<p>PytoPyx follows imports, so it cannot know about files that your code opens. List them with <code>--data</code>, once for each file or folder. They are copied next to the .exe.</p>
+    </div>
+    <div>
+<pre>pytopyx embed main.py --data cities.json --data images</pre><p>In the code, look for them next to the script. This works before and after the build.</p><pre>import json
+from pathlib import Path
+
+folder = Path(__file__).parent
+text = (folder / "cities.json").read_text(encoding="utf-8")
+cities = json.loads(text)</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>4. Add packages from PyPI</h2>
+<p>Install the packages your program imports. Every later build finds them.</p>
+    </div>
+    <div>
+<pre>pytopyx install requests
+pytopyx embed main.py</pre><p>If a package is missing, the build stops and names it:</p><pre>error: auto-collection found unresolvable imports: requests</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>5. Hide the console and set the name</h2>
+<p>Use <code>--windowed</code> for programs with their own window. Leave it out while you look for errors, because they are printed to the console.</p>
+    </div>
+    <div>
+<pre>pytopyx embed main.py --windowed --exe-name weather</pre><table><tbody>
+<tr><th scope="row">weather.exe</th><td>opens without a console</td></tr>
+</tbody></table>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>6. Make an installer</h2>
+<p>One file that installs the program. Inno Setup is included in the download.</p>
+    </div>
+    <div>
+<pre>pytopyx embed main.py --mode setup</pre><table><tbody>
+<tr><th scope="row">main-setup.exe</th><td>installer</td></tr>
+</tbody></table>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Can I do this without the command line?</h2>
+<p>Yes. Download <a href="https://github.com/TimmeitX48/PytoPyx/releases/latest">pytopyx-gui-…-win64.zip</a>. The compiler from step 1 is still needed.</p>
+    </div>
+    <div>
+<ol>
+<li>Drop <code>main.py</code> into the window.</li>
+<li>Choose Application or Installer.</li>
+<li>Add your data under “Application resources and code”.</li>
+<li>Click Build.</li>
+</ol>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Why does a tkinter program not start?</h2>
+<p>If the error says <code>Can't find a usable init.tcl</code>, the Tcl files are missing from the build. This happens with the 2.2.1 download.</p>
+    </div>
+    <div>
+<p>Create a folder named <code>lib</code> next to <code>main.py</code>. Copy <code>tcl8.6</code> and <code>tk8.6</code> into it from the <code>tcl</code> folder of an installed Python 3.12. Then build with that folder:</p><pre>pytopyx embed main.py --windowed --data lib</pre>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <a href="/ru/python-to-exe/" lang="ru" hreflang="ru">Русский</a>
+  <p>Windows x64, MIT license</p>
+  <a class="button" href="https://github.com/TimmeitX48/PytoPyx/releases/latest">Download</a>
+</footer>
+</body>
+</html>

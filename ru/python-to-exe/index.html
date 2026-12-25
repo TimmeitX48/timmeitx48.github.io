@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как сделать exe из Python на Windows | PytoPyx</title>
+<meta name="description" content="Как собрать из скрипта Python файл .exe, который работает без Python: компилятор, команда сборки, файлы данных, пакеты PyPI, скрытие консоли, установщик.">
+<link rel="canonical" href="https://timmeitx48.github.io/ru/python-to-exe/">
+<link rel="alternate" hreflang="en" href="https://timmeitx48.github.io/python-to-exe/">
+<link rel="alternate" hreflang="ru" href="https://timmeitx48.github.io/ru/python-to-exe/">
+<link rel="alternate" hreflang="x-default" href="https://timmeitx48.github.io/python-to-exe/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PytoPyx">
+<meta property="og:title" content="Как сделать exe из Python на Windows | PytoPyx">
+<meta property="og:description" content="Как собрать из скрипта Python файл .exe, который работает без Python: компилятор, команда сборки, файлы данных, пакеты PyPI, скрытие консоли, установщик.">
+<meta property="og:url" content="https://timmeitx48.github.io/ru/python-to-exe/">
+<meta property="og:image" content="https://timmeitx48.github.io/img/window-ru-light.png">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "PytoPyx",
+      "item": "https://timmeitx48.github.io/ru/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Python в exe",
+      "item": "https://timmeitx48.github.io/ru/python-to-exe/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <strong><a href="/ru/">PytoPyx</a></strong>
+  <a href="/ru/python-to-exe/" aria-current="page">Python в exe</a>
+  <a href="/ru/py-to-pyd/">.py в .pyd</a>
+  <a href="https://github.com/TimmeitX48/PytoPyx/blob/master/README_ru.md">Документация</a>
+  <a href="https://github.com/TimmeitX48/PytoPyx">GitHub</a>
+</header>
+
+<main>
+  <div class="row">
+    <div>
+<h1>Как сделать exe из Python на Windows</h1>
+<p>Установите компилятор C, выполните <code>pytopyx embed main.py</code> и скопируйте папку <code>dist</code>. На другом компьютере Python не нужен.</p>
+<p>Результат сборки это папка: файлу .exe нужны файлы рядом с ним. Чтобы отдать один файл, соберите установщик (шаг 6).</p>
+    </div>
+    <div>
+<pre>pytopyx embed main.py</pre><table><tbody>
+<tr><th scope="row">main.exe</th><td>ваша программа</td></tr>
+<tr><th scope="row">_libs\</th><td>библиотеки</td></tr>
+<tr><th scope="row">python312.dll</th><td>интерпретатор Python</td></tr>
+<tr><th scope="row">python312.zip</th><td>стандартная библиотека</td></tr>
+</tbody></table>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>1. Установите PytoPyx и компилятор</h2>
+<p>Скачайте <a href="https://github.com/TimmeitX48/PytoPyx/releases/latest">pytopyx-…-win64.zip</a> и распакуйте. Добавьте папку в PATH или пишите полный путь к <code>pytopyx.exe</code>.</p>
+<p>Распакуйте <a href="https://github.com/skeeto/w64devkit/releases/latest">w64devkit</a> для x64 в <code>C:\w64devkit</code>. Если уже стоит Visual Studio Build Tools с C++, это не нужно.</p>
+    </div>
+    <div>
+<p>Проверьте, что компилятор найден. Звёздочкой отмечен тот, который будет использован.</p><pre>pytopyx compilers
+
+* [gcc] MinGW-w64 gcc 16.1.0: C:\w64devkit\bin\gcc.exe</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>2. Соберите программу</h2>
+<p>Укажите файл, который вы обычно запускаете. PytoPyx пройдёт по импортам и сам добавит остальные ваши модули.</p>
+    </div>
+    <div>
+<pre>pytopyx embed main.py
+.\dist\main.exe</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>3. Добавьте картинки и файлы данных</h2>
+<p>PytoPyx смотрит на импорты и не знает о файлах, которые открывает ваш код. Перечислите их через <code>--data</code>, отдельно каждый файл или папку. Они копируются в папку с .exe.</p>
+    </div>
+    <div>
+<pre>pytopyx embed main.py --data cities.json --data images</pre><p>В коде ищите их рядом со скриптом. Это работает и до сборки, и после.</p><pre>import json
+from pathlib import Path
+
+folder = Path(__file__).parent
+text = (folder / "cities.json").read_text(encoding="utf-8")
+cities = json.loads(text)</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>4. Добавьте пакеты из PyPI</h2>
+<p>Установите пакеты, которые импортирует программа. Все следующие сборки их найдут.</p>
+    </div>
+    <div>
+<pre>pytopyx install requests
+pytopyx embed main.py</pre><p>Если пакета не хватает, сборка остановится и назовёт его:</p><pre>error: auto-collection found unresolvable imports: requests</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>5. Скройте консоль и задайте имя</h2>
+<p>Параметр <code>--windowed</code> нужен программам со своим окном. Пока ищете ошибки, не указывайте его: они выводятся в консоль.</p>
+    </div>
+    <div>
+<pre>pytopyx embed main.py --windowed --exe-name weather</pre><table><tbody>
+<tr><th scope="row">weather.exe</th><td>открывается без консоли</td></tr>
+</tbody></table>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>6. Сделайте установщик</h2>
+<p>Один файл, который устанавливает программу. Inno Setup уже входит в архив.</p>
+    </div>
+    <div>
+<pre>pytopyx embed main.py --mode setup</pre><table><tbody>
+<tr><th scope="row">main-setup.exe</th><td>установщик</td></tr>
+</tbody></table>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Можно ли без командной строки?</h2>
+<p>Да. Скачайте <a href="https://github.com/TimmeitX48/PytoPyx/releases/latest">pytopyx-gui-…-win64.zip</a>. Компилятор из шага 1 всё равно нужен.</p>
+    </div>
+    <div>
+<ol>
+<li>Перетащите <code>main.py</code> в окно.</li>
+<li>Выберите «Приложение» или «Установщик».</li>
+<li>Добавьте данные в «Ресурсы и код приложения».</li>
+<li>Нажмите «Собрать».</li>
+</ol>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Почему не запускается программа с tkinter?</h2>
+<p>Если в ошибке написано <code>Can't find a usable init.tcl</code>, в сборку не попали файлы Tcl. Так бывает с архивом версии 2.2.1.</p>
+    </div>
+    <div>
+<p>Создайте папку <code>lib</code> рядом с <code>main.py</code>. Скопируйте в неё <code>tcl8.6</code> и <code>tk8.6</code> из папки <code>tcl</code> установленного Python 3.12. Затем соберите программу с этой папкой:</p><pre>pytopyx embed main.py --windowed --data lib</pre>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <a href="/python-to-exe/" lang="en" hreflang="en">English</a>
+  <p>Windows x64, лицензия MIT</p>
+  <a class="button" href="https://github.com/TimmeitX48/PytoPyx/releases/latest">Скачать</a>
+</footer>
+</body>
+</html>
