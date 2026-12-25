@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PytoPyx FAQ: type hints, .pyx files, Python versions, limits</title>
+<meta name="description" content="Does PytoPyx need type annotations? How is it different from renaming .py to .pyx or Cython's Pure Python mode? Answers with measurements.">
+<link rel="canonical" href="https://timmeitx48.github.io/faq/">
+<link rel="alternate" hreflang="en" href="https://timmeitx48.github.io/faq/">
+<link rel="alternate" hreflang="ru" href="https://timmeitx48.github.io/ru/faq/">
+<link rel="alternate" hreflang="x-default" href="https://timmeitx48.github.io/faq/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PytoPyx">
+<meta property="og:title" content="PytoPyx FAQ: type hints, .pyx files, Python versions, limits">
+<meta property="og:description" content="Does PytoPyx need type annotations? How is it different from renaming .py to .pyx or Cython's Pure Python mode? Answers with measurements.">
+<meta property="og:url" content="https://timmeitx48.github.io/faq/">
+<meta property="og:image" content="https://timmeitx48.github.io/img/window-en-light.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "PytoPyx",
+        "item": "https://timmeitx48.github.io/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "FAQ",
+        "item": "https://timmeitx48.github.io/faq/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I need type annotations?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. PytoPyx infers types from the code itself. If every value assigned to a variable is a float, the variable becomes a C double. A counter of range() becomes Py_ssize_t. Annotations help with function arguments, whose type cannot be seen from the code. In .pyx and .pyd builds x: float becomes a C double. In .exe builds annotations are ignored, as in Python."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is this different from renaming .py to .pyx?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Renaming works, because Cython accepts most Python code. But Cython then types only what it can prove safe, and the counter of range(n) usually stays a Python object. PytoPyx writes the cdef lines for you. It is not always faster. When counting prime numbers, which is all integer math, the renamed file won. Measure your own code. Speedup over Python 3.12, no annotations in the code. gcc, Ryzen 5 5500."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is this different from Cython's Pure Python mode?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In Pure Python mode you write the C types yourself, inside a normal .py file. PytoPyx finds them for you and writes a separate .pyx. On our example both ran at the same speed, about 70 times faster than Python. Choose Pure Python mode if you want full control and one file that also runs without compiling. This is what it looks like:"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need a C compiler?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For .exe and .pyd, yes. For .pyx, no. The simplest one is w64devkit: unpack it to C:\\w64devkit. Visual Studio Build Tools with C++ work too."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which Python versions are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The downloads include Python 3.12 and build for it. You do not need to install Python. If you run PytoPyx from source, use Python 3.9 or newer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it work on Linux or macOS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The downloads and the .exe and .pyd builds are for 64-bit Windows."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I get a single .exe file?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not as a program that runs directly. The build is a folder, and the .exe needs the files next to it. To hand out one file, build an installer:"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it hide my source code?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Partly. Your modules are compiled to machine code, and the .py files and comments are not in the build. Text strings and function names stay readable, and a skilled person can still work out what the program does. Do not keep passwords or keys in it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does Windows show a warning?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The PytoPyx .exe files are not signed, so SmartScreen may warn about them. The programs you build are not signed either. Signing them with your own certificate helps, but a new certificate may need time to earn trust."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does not work after compiling?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cython words such as include, cdef and cimport cannot be used as names. PytoPyx tells you which one to rename. sys._getframe does not see compiled functions. Objects of a namedtuple created without module= cannot be pickled."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use it for commercial programs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, the MIT license allows it. Also check the licenses of the libraries your program includes."
+        }
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<header>
+  <strong><a href="/">PytoPyx</a></strong>
+  <a href="/python-to-exe/">Python to exe</a>
+  <a href="/py-to-pyd/">.py to .pyd</a>
+  <a href="/faq/" aria-current="page">FAQ</a>
+  <a href="https://github.com/TimmeitX48/PytoPyx#readme">Documentation</a>
+  <a href="https://github.com/TimmeitX48/PytoPyx">GitHub</a>
+</header>
+
+<main>
+  <div class="row">
+    <div>
+<h1>Questions about PytoPyx</h1>
+    </div>
+    <div>
+<p>PytoPyx converts Python to Cython and builds .pyx, .pyd and .exe files on Windows. If your question is not here, <a href="https://github.com/TimmeitX48/PytoPyx/issues">ask on GitHub</a>.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Do I need type annotations?</h2>
+    </div>
+    <div>
+<p>No. PytoPyx infers types from the code itself. If every value assigned to a variable is a float, the variable becomes a C <code>double</code>. A counter of <code>range()</code> becomes <code>Py_ssize_t</code>.</p>
+<p>Annotations help with function arguments, whose type cannot be seen from the code. In .pyx and .pyd builds <code>x: float</code> becomes a C <code>double</code>. In .exe builds annotations are ignored, as in Python.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>How is this different from renaming .py to .pyx?</h2>
+    </div>
+    <div>
+<p>Renaming works, because Cython accepts most Python code. But Cython then types only what it can prove safe, and the counter of <code>range(n)</code> usually stays a Python object. PytoPyx writes the <code>cdef</code> lines for you.</p>
+<p>It is not always faster. When counting prime numbers, which is all integer math, the renamed file won. Measure your own code.</p><table>
+<thead><tr><th scope="col">Code</th><th scope="col">Renamed</th><th scope="col">PytoPyx</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sum of floats in a loop</th><td>4 times</td><td>70 times</td></tr>
+<tr><th scope="row">Mandelbrot set</th><td>1.3 times</td><td>1.3 times</td></tr>
+<tr><th scope="row">Counting primes</th><td>2.5 times</td><td>1.3 times</td></tr>
+</tbody></table><p class="muted">Speedup over Python 3.12, no annotations in the code. gcc, Ryzen 5 5500.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>How is this different from Cython's Pure Python mode?</h2>
+    </div>
+    <div>
+<p>In Pure Python mode you write the C types yourself, inside a normal .py file. PytoPyx finds them for you and writes a separate .pyx.</p>
+<p>On our example both ran at the same speed, about 70 times faster than Python. Choose Pure Python mode if you want full control and one file that also runs without compiling. This is what it looks like:</p><pre>import cython
+
+def sum_indices(n):
+    total: cython.double = 0.0
+    i: cython.Py_ssize_t
+    for i in range(n):
+        total += float(i)
+    return total</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Do I need a C compiler?</h2>
+    </div>
+    <div>
+<p>For .exe and .pyd, yes. For .pyx, no. The simplest one is <a href="https://github.com/skeeto/w64devkit/releases/latest">w64devkit</a>: unpack it to <code>C:\w64devkit</code>. Visual Studio Build Tools with C++ work too.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Which Python versions are supported?</h2>
+    </div>
+    <div>
+<p>The downloads include Python 3.12 and build for it. You do not need to install Python. If you run PytoPyx from source, use Python 3.9 or newer.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Does it work on Linux or macOS?</h2>
+    </div>
+    <div>
+<p>No. The downloads and the .exe and .pyd builds are for 64-bit Windows.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Can I get a single .exe file?</h2>
+    </div>
+    <div>
+<p>Not as a program that runs directly. The build is a folder, and the .exe needs the files next to it. To hand out one file, build an installer:</p><pre>pytopyx embed main.py --mode setup</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Does it hide my source code?</h2>
+    </div>
+    <div>
+<p>Partly. Your modules are compiled to machine code, and the .py files and comments are not in the build. Text strings and function names stay readable, and a skilled person can still work out what the program does. Do not keep passwords or keys in it.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Why does Windows show a warning?</h2>
+    </div>
+    <div>
+<p>The PytoPyx .exe files are not signed, so SmartScreen may warn about them. The programs you build are not signed either. Signing them with your own certificate helps, but a new certificate may need time to earn trust.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>What does not work after compiling?</h2>
+    </div>
+    <div>
+<ul>
+<li>Cython words such as <code>include</code>, <code>cdef</code> and <code>cimport</code> cannot be used as names. PytoPyx tells you which one to rename.</li>
+<li><code>sys._getframe</code> does not see compiled functions.</li>
+<li>Objects of a <code>namedtuple</code> created without <code>module=</code> cannot be pickled.</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Can I use it for commercial programs?</h2>
+    </div>
+    <div>
+<p>Yes, the MIT license allows it. Also check the licenses of the libraries your program includes.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <a href="/ru/faq/" lang="ru" hreflang="ru">Русский</a>
+  <p>Windows x64, MIT license</p>
+  <a class="button" href="https://github.com/TimmeitX48/PytoPyx/releases/latest">Download</a>
+</footer>
+</body>
+</html>

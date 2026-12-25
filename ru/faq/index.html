@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PytoPyx, вопросы и ответы: аннотации типов, .pyx, версии Python</title>
+<meta name="description" content="Нужны ли PytoPyx аннотации типов? Чем он отличается от переименования .py в .pyx и от Pure Python mode в Cython? Ответы с замерами скорости.">
+<link rel="canonical" href="https://timmeitx48.github.io/ru/faq/">
+<link rel="alternate" hreflang="en" href="https://timmeitx48.github.io/faq/">
+<link rel="alternate" hreflang="ru" href="https://timmeitx48.github.io/ru/faq/">
+<link rel="alternate" hreflang="x-default" href="https://timmeitx48.github.io/faq/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PytoPyx">
+<meta property="og:title" content="PytoPyx, вопросы и ответы: аннотации типов, .pyx, версии Python">
+<meta property="og:description" content="Нужны ли PytoPyx аннотации типов? Чем он отличается от переименования .py в .pyx и от Pure Python mode в Cython? Ответы с замерами скорости.">
+<meta property="og:url" content="https://timmeitx48.github.io/ru/faq/">
+<meta property="og:image" content="https://timmeitx48.github.io/img/window-ru-light.png">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "PytoPyx",
+        "item": "https://timmeitx48.github.io/ru/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "FAQ",
+        "item": "https://timmeitx48.github.io/ru/faq/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Нужны ли аннотации типов?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Нет. PytoPyx выводит типы из самого кода. Если переменной присваиваются только значения float, она станет double из C. Счётчик range() станет Py_ssize_t. Аннотации помогают с аргументами функций: их тип из кода не виден. При сборке .pyx и .pyd x: float превращается в double. При сборке .exe аннотации не учитываются, как и в самом Python."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Чем это отличается от переименования .py в .pyx?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Переименование работает: Cython принимает почти любой код Python. Но тогда он задаёт только те типы, в которых уверен, и счётчик range(n) обычно остаётся объектом Python. PytoPyx сам пишет строки cdef. Это не всегда быстрее. На подсчёте простых чисел, где вся арифметика целочисленная, выиграл переименованный файл. Измеряйте на своём коде. Ускорение относительно Python 3.12, в коде нет аннотаций. gcc, Ryzen 5 5500."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Чем это отличается от Pure Python mode в Cython?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "В Pure Python mode вы сами пишете типы C внутри обычного файла .py. PytoPyx находит их за вас и создаёт отдельный .pyx. На нашем примере скорость одинаковая, примерно в 70 раз выше, чем у Python. Pure Python mode подойдёт, если нужен полный контроль и один файл, который работает и без компиляции. Вот как он выглядит:"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Нужен ли компилятор C?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Для .exe и .pyd нужен, для .pyx нет. Проще всего взять w64devkit и распаковать его в C:\\w64devkit. Подойдёт и Visual Studio Build Tools с C++."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Какие версии Python поддерживаются?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "В архивы входит Python 3.12, и сборка идёт для него. Устанавливать Python не нужно. Для запуска PytoPyx из исходников нужен Python 3.9 или новее."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Работает ли он на Linux или macOS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Нет. Готовые архивы и сборка .exe и .pyd рассчитаны на 64-битную Windows."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Можно ли получить один файл .exe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Программу, которая запускается сразу из одного файла, нет. Сборка это папка, и файлу .exe нужны файлы рядом с ним. Чтобы отдать один файл, соберите установщик:"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Скрывает ли он исходный код?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Частично. Ваши модули компилируются в машинный код, файлов .py и комментариев в сборке нет. Строки и имена функций остаются читаемыми, и опытный человек всё равно сможет разобраться в программе. Не храните в ней пароли и ключи."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Почему Windows показывает предупреждение?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Файлы .exe у PytoPyx не подписаны, поэтому SmartScreen может предупредить о них. Собранные вами программы тоже не подписаны. Помогает подпись своим сертификатом, но новому сертификату Windows доверяет не сразу."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Что не работает после компиляции?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Слова Cython, например include, cdef и cimport, нельзя использовать как имена. PytoPyx подскажет, что переименовать. sys._getframe не видит скомпилированные функции. Объекты namedtuple, созданного без module=, нельзя сохранить через pickle."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Можно ли использовать его в коммерческих программах?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Да, лицензия MIT это разрешает. Проверьте ещё лицензии библиотек, которые входят в вашу программу."
+        }
+      }
+    ]
+  }
+]
+</script>
+</head>
+<body>
+<header>
+  <strong><a href="/ru/">PytoPyx</a></strong>
+  <a href="/ru/python-to-exe/">Python в exe</a>
+  <a href="/ru/py-to-pyd/">.py в .pyd</a>
+  <a href="/ru/faq/" aria-current="page">FAQ</a>
+  <a href="https://github.com/TimmeitX48/PytoPyx/blob/master/README_ru.md">Документация</a>
+  <a href="https://github.com/TimmeitX48/PytoPyx">GitHub</a>
+</header>
+
+<main>
+  <div class="row">
+    <div>
+<h1>Вопросы о PytoPyx</h1>
+    </div>
+    <div>
+<p>PytoPyx переводит Python в Cython и собирает файлы .pyx, .pyd и .exe на Windows. Если вашего вопроса здесь нет, <a href="https://github.com/TimmeitX48/PytoPyx/issues">задайте его на GitHub</a>.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Нужны ли аннотации типов?</h2>
+    </div>
+    <div>
+<p>Нет. PytoPyx выводит типы из самого кода. Если переменной присваиваются только значения float, она станет <code>double</code> из C. Счётчик <code>range()</code> станет <code>Py_ssize_t</code>.</p>
+<p>Аннотации помогают с аргументами функций: их тип из кода не виден. При сборке .pyx и .pyd <code>x: float</code> превращается в <code>double</code>. При сборке .exe аннотации не учитываются, как и в самом Python.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Чем это отличается от переименования .py в .pyx?</h2>
+    </div>
+    <div>
+<p>Переименование работает: Cython принимает почти любой код Python. Но тогда он задаёт только те типы, в которых уверен, и счётчик <code>range(n)</code> обычно остаётся объектом Python. PytoPyx сам пишет строки <code>cdef</code>.</p>
+<p>Это не всегда быстрее. На подсчёте простых чисел, где вся арифметика целочисленная, выиграл переименованный файл. Измеряйте на своём коде.</p><table>
+<thead><tr><th scope="col">Код</th><th scope="col">Просто .pyx</th><th scope="col">PytoPyx</th></tr></thead>
+<tbody>
+<tr><th scope="row">Сумма float в цикле</th><td>в 4 раза</td><td>в 70 раз</td></tr>
+<tr><th scope="row">Множество Мандельброта</th><td>в 1,3 раза</td><td>в 1,3 раза</td></tr>
+<tr><th scope="row">Подсчёт простых чисел</th><td>в 2,5 раза</td><td>в 1,3 раза</td></tr>
+</tbody></table><p class="muted">Ускорение относительно Python 3.12, в коде нет аннотаций. gcc, Ryzen 5 5500.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Чем это отличается от Pure Python mode в Cython?</h2>
+    </div>
+    <div>
+<p>В Pure Python mode вы сами пишете типы C внутри обычного файла .py. PytoPyx находит их за вас и создаёт отдельный .pyx.</p>
+<p>На нашем примере скорость одинаковая, примерно в 70 раз выше, чем у Python. Pure Python mode подойдёт, если нужен полный контроль и один файл, который работает и без компиляции. Вот как он выглядит:</p><pre>import cython
+
+def sum_indices(n):
+    total: cython.double = 0.0
+    i: cython.Py_ssize_t
+    for i in range(n):
+        total += float(i)
+    return total</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Нужен ли компилятор C?</h2>
+    </div>
+    <div>
+<p>Для .exe и .pyd нужен, для .pyx нет. Проще всего взять <a href="https://github.com/skeeto/w64devkit/releases/latest">w64devkit</a> и распаковать его в <code>C:\w64devkit</code>. Подойдёт и Visual Studio Build Tools с C++.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Какие версии Python поддерживаются?</h2>
+    </div>
+    <div>
+<p>В архивы входит Python 3.12, и сборка идёт для него. Устанавливать Python не нужно. Для запуска PytoPyx из исходников нужен Python 3.9 или новее.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Работает ли он на Linux или macOS?</h2>
+    </div>
+    <div>
+<p>Нет. Готовые архивы и сборка .exe и .pyd рассчитаны на 64-битную Windows.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Можно ли получить один файл .exe?</h2>
+    </div>
+    <div>
+<p>Программу, которая запускается сразу из одного файла, нет. Сборка это папка, и файлу .exe нужны файлы рядом с ним. Чтобы отдать один файл, соберите установщик:</p><pre>pytopyx embed main.py --mode setup</pre>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Скрывает ли он исходный код?</h2>
+    </div>
+    <div>
+<p>Частично. Ваши модули компилируются в машинный код, файлов .py и комментариев в сборке нет. Строки и имена функций остаются читаемыми, и опытный человек всё равно сможет разобраться в программе. Не храните в ней пароли и ключи.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Почему Windows показывает предупреждение?</h2>
+    </div>
+    <div>
+<p>Файлы .exe у PytoPyx не подписаны, поэтому SmartScreen может предупредить о них. Собранные вами программы тоже не подписаны. Помогает подпись своим сертификатом, но новому сертификату Windows доверяет не сразу.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Что не работает после компиляции?</h2>
+    </div>
+    <div>
+<ul>
+<li>Слова Cython, например <code>include</code>, <code>cdef</code> и <code>cimport</code>, нельзя использовать как имена. PytoPyx подскажет, что переименовать.</li>
+<li><code>sys._getframe</code> не видит скомпилированные функции.</li>
+<li>Объекты <code>namedtuple</code>, созданного без <code>module=</code>, нельзя сохранить через pickle.</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Можно ли использовать его в коммерческих программах?</h2>
+    </div>
+    <div>
+<p>Да, лицензия MIT это разрешает. Проверьте ещё лицензии библиотек, которые входят в вашу программу.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <a href="/faq/" lang="en" hreflang="en">English</a>
+  <p>Windows x64, лицензия MIT</p>
+  <a class="button" href="https://github.com/TimmeitX48/PytoPyx/releases/latest">Скачать</a>
+</footer>
+</body>
+</html>
