@@ -73,7 +73,7 @@
     <div>
 <ul>
 <li><strong>PyInstaller</strong>, если нужны Linux или macOS, в программе большие и сложные библиотеки или нет компилятора C. Скорость не изменится.</li>
-<li><strong>Nuitka</strong>, если нужны Linux или macOS, один файл .exe или более быстрый код, где много операций с целыми числами.</li>
+<li><strong>Nuitka</strong>, если нужны Linux или macOS, один файл .exe или компиляция библиотек вместе с вашим кодом.</li>
 <li><strong>PytoPyx</strong>, если вы работаете на Windows, программа тратит время на циклы с float или вы хотите сами править код Cython.</li>
 </ul>
     </div>
@@ -82,15 +82,15 @@
   <div class="row">
     <div>
 <h2>Какая программа работает быстрее?</h2>
-<p>PytoPyx намного впереди там, где смог вывести типы C: в цикле, который складывает float. На целых числах быстрее Nuitka. Множество Мандельброта почти не ускорил никто.</p>
+<p>PytoPyx намного впереди там, где смог использовать типы C: в сумме float и множестве Мандельброта. На целых числах он немного быстрее Nuitka.</p>
     </div>
     <div>
 <table class="wide">
 <thead><tr><td></td><th scope="col">PytoPyx</th><th scope="col">PyInstaller</th><th scope="col">Nuitka</th></tr></thead>
 <tbody>
-<tr><th scope="row">Сумма float</th><td>×63</td><td>×1</td><td>×1,9</td></tr>
-<tr><th scope="row">Подсчёт простых чисел</th><td>×1,2</td><td>×0,9</td><td>×2,2</td></tr>
-<tr><th scope="row">Множество Мандельброта</th><td>×1,3</td><td>×1</td><td>×1</td></tr>
+<tr><th scope="row">Сумма float</th><td>×65</td><td>×1</td><td>×1,9</td></tr>
+<tr><th scope="row">Подсчёт простых чисел</th><td>×2,7</td><td>×0,9</td><td>×2,2</td></tr>
+<tr><th scope="row">Множество Мандельброта</th><td>×47</td><td>×1</td><td>×1</td></tr>
 </tbody></table><p class="muted">Скорость относительно того же кода в Python 3.12. Чем больше, тем лучше.</p>
     </div>
   </div>
@@ -140,7 +140,7 @@
     </div>
     <div>
 <ul>
-<li>PytoPyx 2.2.2 с gcc 16.1, PyInstaller 6.22.3, Nuitka 4.4.4 с компилятором Visual C++. Настройки по умолчанию, сборка в папку.</li>
+<li>PytoPyx 2.3.0 с gcc 16.1 (время сборки, размер и запуск: 2.2.2), PyInstaller 6.22.3, Nuitka 4.4.4 с компилятором Visual C++. Настройки по умолчанию, сборка в папку.</li>
 <li>Python 3.12.0, Windows 11, Ryzen 5 5500.</li>
 <li>Скорость: лучший из 9 запусков. Время запуска: медиана 22 запусков, сам Python запускается за 44 мс.</li>
 <li>В коде нет аннотаций типов. Функции:</li>

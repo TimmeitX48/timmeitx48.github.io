@@ -56,7 +56,7 @@
         "name": "How is this different from renaming .py to .pyx?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Renaming works, because Cython accepts most Python code. But Cython then types only what it can prove safe, and the counter of range(n) usually stays a Python object. PytoPyx writes the cdef lines for you. It is not always faster. When counting prime numbers, which is all integer math, the renamed file won. Measure your own code. Speedup over Python 3.12, no annotations in the code. gcc, Ryzen 5 5500."
+          "text": "Renaming works, because Cython accepts most Python code. But Cython then types only what it can prove safe, and the counter of range(n) usually stays a Python object. PytoPyx writes the cdef lines for you. The gain is in floating-point code. When counting prime numbers, which is all integer math, both ran at about the same speed. Measure your own code. Speedup over Python 3.12, no annotations in the code. gcc, Ryzen 5 5500."
         }
       },
       {
@@ -88,7 +88,7 @@
         "name": "Which Python versions are supported?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The downloads include Python 3.12 and build for it. You do not need to install Python. If you install it with pip install pytopyx, use Python 3.10 or newer. It builds for the Python it runs on."
+          "text": "The downloads include Python 3.12 and build for it. You do not need to install Python. If you install it with pip install pytopyx, use Python 3.9 or newer. It builds for the Python it runs on."
         }
       },
       {
@@ -181,12 +181,12 @@
     </div>
     <div>
 <p>Renaming works, because Cython accepts most Python code. But Cython then types only what it can prove safe, and the counter of <code>range(n)</code> usually stays a Python object. PytoPyx writes the <code>cdef</code> lines for you.</p>
-<p>It is not always faster. When counting prime numbers, which is all integer math, the renamed file won. Measure your own code.</p><table>
+<p>The gain is in floating-point code. When counting prime numbers, which is all integer math, both ran at about the same speed. Measure your own code.</p><table>
 <thead><tr><th scope="col">Code</th><th scope="col">Renamed</th><th scope="col">PytoPyx</th></tr></thead>
 <tbody>
 <tr><th scope="row">Sum of floats in a loop</th><td>4 times</td><td>70 times</td></tr>
-<tr><th scope="row">Mandelbrot set</th><td>1.3 times</td><td>1.3 times</td></tr>
-<tr><th scope="row">Counting primes</th><td>2.5 times</td><td>1.3 times</td></tr>
+<tr><th scope="row">Mandelbrot set</th><td>1.3 times</td><td>47 times</td></tr>
+<tr><th scope="row">Counting primes</th><td>2.7 times</td><td>2.7 times</td></tr>
 </tbody></table><p class="muted">Speedup over Python 3.12, no annotations in the code. gcc, Ryzen 5 5500.</p>
     </div>
   </div>
@@ -231,7 +231,7 @@ def sum_indices(n):
 <h2>Which Python versions are supported?</h2>
     </div>
     <div>
-<p>The downloads include Python 3.12 and build for it. You do not need to install Python. If you install it with <code>pip install pytopyx</code>, use Python 3.10 or newer. It builds for the Python it runs on.</p>
+<p>The downloads include Python 3.12 and build for it. You do not need to install Python. If you install it with <code>pip install pytopyx</code>, use Python 3.9 or newer. It builds for the Python it runs on.</p>
     </div>
   </div>
 
