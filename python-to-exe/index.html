@@ -71,7 +71,7 @@
   <div class="row">
     <div>
 <h2>1. Install PytoPyx and a compiler</h2>
-<p>Download <a href="https://github.com/TimmeitX48/PytoPyx/releases/latest">pytopyx-…-win64.zip</a> and unpack it. Add the folder to PATH, or type the full path to <code>pytopyx.exe</code>.</p>
+<p>Download <a href="https://github.com/TimmeitX48/PytoPyx/releases/latest">pytopyx-…-win64.zip</a> and unpack it. Add the folder to PATH, or type the full path to <code>pytopyx.exe</code>. If you have Python 3.10 or newer, <code>pip install pytopyx</code> works too.</p>
 <p>Unpack <a href="https://github.com/skeeto/w64devkit/releases/latest">w64devkit</a> for x64 to <code>C:\w64devkit</code>. If you already have Visual Studio Build Tools with C++, you can skip this.</p>
     </div>
     <div>
@@ -133,7 +133,7 @@ pytopyx embed main.py</pre><p>If a package is missing, the build stops and names
   <div class="row">
     <div>
 <h2>6. Make an installer</h2>
-<p>One file that installs the program. Inno Setup is included in the download.</p>
+<p>One file that installs the program. Inno Setup is included in the download. With pip, install Inno Setup yourself and set <code>PYTOPYX_ISCC</code> to the path of <code>ISCC.exe</code>.</p>
     </div>
     <div>
 <pre>pytopyx embed main.py --mode setup</pre><table><tbody>

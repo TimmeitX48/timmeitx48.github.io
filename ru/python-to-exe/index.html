@@ -71,7 +71,7 @@
   <div class="row">
     <div>
 <h2>1. Установите PytoPyx и компилятор</h2>
-<p>Скачайте <a href="https://github.com/TimmeitX48/PytoPyx/releases/latest">pytopyx-…-win64.zip</a> и распакуйте. Добавьте папку в PATH или пишите полный путь к <code>pytopyx.exe</code>.</p>
+<p>Скачайте <a href="https://github.com/TimmeitX48/PytoPyx/releases/latest">pytopyx-…-win64.zip</a> и распакуйте. Добавьте папку в PATH или пишите полный путь к <code>pytopyx.exe</code>. Если есть Python 3.10 или новее, подойдёт и <code>pip install pytopyx</code>.</p>
 <p>Распакуйте <a href="https://github.com/skeeto/w64devkit/releases/latest">w64devkit</a> для x64 в <code>C:\w64devkit</code>. Если уже стоит Visual Studio Build Tools с C++, это не нужно.</p>
     </div>
     <div>
@@ -133,7 +133,7 @@ pytopyx embed main.py</pre><p>Если пакета не хватает, сбо�
   <div class="row">
     <div>
 <h2>6. Сделайте установщик</h2>
-<p>Один файл, который устанавливает программу. Inno Setup уже входит в архив.</p>
+<p>Один файл, который устанавливает программу. Inno Setup уже входит в архив. При установке через pip поставьте его сами и укажите в <code>PYTOPYX_ISCC</code> путь к <code>ISCC.exe</code>.</p>
     </div>
     <div>
 <pre>pytopyx embed main.py --mode setup</pre><table><tbody>
