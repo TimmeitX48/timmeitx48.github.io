@@ -69,6 +69,14 @@
       },
       {
         "@type": "Question",
+        "name": "Чем он отличается от Nuitka и PyInstaller?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PyInstaller упаковывает программу и не компилирует её. Nuitka компилирует программу целиком, вместе с библиотеками, и умеет делать один файл .exe. PytoPyx компилирует ваши модули через Cython, а файл .pyx можно посмотреть и поправить. Сравнение с замерами."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Нужен ли компилятор C?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -80,7 +88,7 @@
         "name": "Какие версии Python поддерживаются?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "В архивы входит Python 3.12, и сборка идёт для него. Устанавливать Python не нужно. Для запуска PytoPyx из исходников нужен Python 3.9 или новее."
+          "text": "В архивы входит Python 3.12, и сборка идёт для него. Устанавливать Python не нужно. Для запуска PytoPyx из исходников нужен Python 3.10 или новее."
         }
       },
       {
@@ -141,6 +149,7 @@
   <strong><a href="/ru/">PytoPyx</a></strong>
   <a href="/ru/python-to-exe/">Python в exe</a>
   <a href="/ru/py-to-pyd/">.py в .pyd</a>
+  <a href="/ru/compare/">Сравнение</a>
   <a href="/ru/faq/" aria-current="page">FAQ</a>
   <a href="https://github.com/TimmeitX48/PytoPyx/blob/master/README_ru.md">Документация</a>
   <a href="https://github.com/TimmeitX48/PytoPyx">GitHub</a>
@@ -201,6 +210,15 @@ def sum_indices(n):
 
   <div class="row">
     <div>
+<h2>Чем он отличается от Nuitka и PyInstaller?</h2>
+    </div>
+    <div>
+<p>PyInstaller упаковывает программу и не компилирует её. Nuitka компилирует программу целиком, вместе с библиотеками, и умеет делать один файл .exe. PytoPyx компилирует ваши модули через Cython, а файл .pyx можно посмотреть и поправить. <a href="/ru/compare/">Сравнение с замерами</a>.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
 <h2>Нужен ли компилятор C?</h2>
     </div>
     <div>
@@ -213,7 +231,7 @@ def sum_indices(n):
 <h2>Какие версии Python поддерживаются?</h2>
     </div>
     <div>
-<p>В архивы входит Python 3.12, и сборка идёт для него. Устанавливать Python не нужно. Для запуска PytoPyx из исходников нужен Python 3.9 или новее.</p>
+<p>В архивы входит Python 3.12, и сборка идёт для него. Устанавливать Python не нужно. Для запуска PytoPyx из исходников нужен Python 3.10 или новее.</p>
     </div>
   </div>
 

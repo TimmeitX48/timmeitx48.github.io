@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сравнение PytoPyx, Nuitka и PyInstaller: скорость и размер</title>
+<meta name="description" content="Одна программа на Python, собранная через PytoPyx, Nuitka и PyInstaller на Windows. Замеры скорости, запуска, размера и времени сборки. Что выбрать.">
+<link rel="canonical" href="https://timmeitx48.github.io/ru/compare/">
+<link rel="alternate" hreflang="en" href="https://timmeitx48.github.io/compare/">
+<link rel="alternate" hreflang="ru" href="https://timmeitx48.github.io/ru/compare/">
+<link rel="alternate" hreflang="x-default" href="https://timmeitx48.github.io/compare/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PytoPyx">
+<meta property="og:title" content="Сравнение PytoPyx, Nuitka и PyInstaller: скорость и размер">
+<meta property="og:description" content="Одна программа на Python, собранная через PytoPyx, Nuitka и PyInstaller на Windows. Замеры скорости, запуска, размера и времени сборки. Что выбрать.">
+<meta property="og:url" content="https://timmeitx48.github.io/ru/compare/">
+<meta property="og:image" content="https://timmeitx48.github.io/img/window-ru-light.png">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "PytoPyx",
+      "item": "https://timmeitx48.github.io/ru/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Сравнение",
+      "item": "https://timmeitx48.github.io/ru/compare/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <strong><a href="/ru/">PytoPyx</a></strong>
+  <a href="/ru/python-to-exe/">Python в exe</a>
+  <a href="/ru/py-to-pyd/">.py в .pyd</a>
+  <a href="/ru/compare/" aria-current="page">Сравнение</a>
+  <a href="/ru/faq/">FAQ</a>
+  <a href="https://github.com/TimmeitX48/PytoPyx/blob/master/README_ru.md">Документация</a>
+  <a href="https://github.com/TimmeitX48/PytoPyx">GitHub</a>
+</header>
+
+<main>
+  <div class="row">
+    <div>
+<h1>Сравнение PytoPyx, Nuitka и PyInstaller</h1>
+<p>Все три превращают программу на Python в .exe для Windows, который работает без Python. Разница в том, что происходит с вашим кодом.</p>
+    </div>
+    <div>
+<ul>
+<li><strong>PyInstaller</strong> упаковывает программу вместе с Python. Код не компилируется в машинный и работает с обычной скоростью Python.</li>
+<li><strong>Nuitka</strong> переводит в C всю программу вместе с библиотеками.</li>
+<li><strong>PytoPyx</strong> переводит ваши модули в Cython и выводит типы. Библиотеки упаковываются как есть.</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Что выбрать?</h2>
+    </div>
+    <div>
+<ul>
+<li><strong>PyInstaller</strong>, если нужны Linux или macOS, в программе большие и сложные библиотеки или нет компилятора C. Скорость не изменится.</li>
+<li><strong>Nuitka</strong>, если нужны Linux или macOS, один файл .exe или более быстрый код, где много операций с целыми числами.</li>
+<li><strong>PytoPyx</strong>, если вы работаете на Windows, программа тратит время на циклы с float или вы хотите сами править код Cython.</li>
+</ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Какая программа работает быстрее?</h2>
+<p>PytoPyx намного впереди там, где смог вывести типы C: в цикле, который складывает float. На целых числах быстрее Nuitka. Множество Мандельброта почти не ускорил никто.</p>
+    </div>
+    <div>
+<table class="wide">
+<thead><tr><td></td><th scope="col">PytoPyx</th><th scope="col">PyInstaller</th><th scope="col">Nuitka</th></tr></thead>
+<tbody>
+<tr><th scope="row">Сумма float</th><td>×63</td><td>×1</td><td>×1,9</td></tr>
+<tr><th scope="row">Подсчёт простых чисел</th><td>×1,2</td><td>×0,9</td><td>×2,2</td></tr>
+<tr><th scope="row">Множество Мандельброта</th><td>×1,3</td><td>×1</td><td>×1</td></tr>
+</tbody></table><p class="muted">Скорость относительно того же кода в Python 3.12. Чем больше, тем лучше.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Сколько длится сборка и какой размер?</h2>
+<p>У Nuitka самая маленькая папка и самая долгая сборка. Быстрее всех собирает PyInstaller.</p>
+    </div>
+    <div>
+<table class="wide">
+<thead><tr><td></td><th scope="col">PytoPyx</th><th scope="col">PyInstaller</th><th scope="col">Nuitka</th></tr></thead>
+<tbody>
+<tr><th scope="row">Первая сборка</th><td>16 с</td><td>5 с</td><td>43 с</td></tr>
+<tr><th scope="row">Повторная без изменений</th><td>1 с</td><td>1 с</td><td>10 с</td></tr>
+<tr><th scope="row">Размер папки</th><td>18,7 МБ</td><td>19,1 МБ</td><td>12,4 МБ</td></tr>
+<tr><th scope="row">Папка в .zip</th><td>9,8 МБ</td><td>8,1 МБ</td><td>4,7 МБ</td></tr>
+<tr><th scope="row">Запуск</th><td>45 мс</td><td>73 мс</td><td>40 мс</td></tr>
+</tbody></table>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Что умеет каждая?</h2>
+    </div>
+    <div>
+<table class="wide">
+<thead><tr><td></td><th scope="col">PytoPyx</th><th scope="col">PyInstaller</th><th scope="col">Nuitka</th></tr></thead>
+<tbody>
+<tr><th scope="row">Windows</th><td>да</td><td>да</td><td>да</td></tr>
+<tr><th scope="row">Linux, macOS</th><td>нет</td><td>да</td><td>да</td></tr>
+<tr><th scope="row">Один файл .exe</th><td>нет</td><td>да</td><td>да</td></tr>
+<tr><th scope="row">Установщик Windows</th><td>да</td><td>нет</td><td>да</td></tr>
+<tr><th scope="row">Модуль .pyd</th><td>да</td><td>нет</td><td>да</td></tr>
+<tr><th scope="row">Код Cython, который можно править</th><td>да</td><td>нет</td><td>нет</td></tr>
+<tr><th scope="row">Нужен компилятор C</th><td>да</td><td>нет</td><td>да</td></tr>
+<tr><th scope="row">Лицензия</th><td>MIT</td><td>GPL 2*</td><td>AGPL 3*</td></tr>
+</tbody></table><p class="muted">* С исключением, которое разрешает выпускать собранные закрытые программы.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+<h2>Как проводились замеры?</h2>
+<p>Сравнение сделал автор PytoPyx на одной небольшой программе, которая использует только стандартную библиотеку. На вашей программе результат будет другим, поэтому проверьте на своём коде.</p>
+    </div>
+    <div>
+<ul>
+<li>PytoPyx 2.2.2 с gcc 16.1, PyInstaller 6.22.3, Nuitka 4.4.4 с компилятором Visual C++. Настройки по умолчанию, сборка в папку.</li>
+<li>Python 3.12.0, Windows 11, Ryzen 5 5500.</li>
+<li>Скорость: лучший из 9 запусков. Время запуска: медиана 22 запусков, сам Python запускается за 44 мс.</li>
+<li>В коде нет аннотаций типов. Функции:</li>
+</ul><pre>def sum_indices(n):
+    total = 0.0
+    for i in range(n):
+        total += float(i)
+    return total
+
+def count_primes(limit):
+    count = 0
+    for n in range(2, limit):
+        d = 2
+        while d * d &lt;= n:
+            if n % d == 0:
+                break
+            d += 1
+        else:
+            count += 1
+    return count
+
+def mandelbrot(size):
+    inside = 0
+    for row in range(size):
+        ci = 2.0 * row / size - 1.0
+        for col in range(size):
+            cr = 3.0 * col / size - 2.0
+            zr = 0.0
+            zi = 0.0
+            for step in range(50):
+                t = zr * zr - zi * zi + cr
+                zi = 2.0 * zr * zi + ci
+                zr = t
+                if zr * zr + zi * zi &gt; 4.0:
+                    break
+            else:
+                inside += 1
+    return inside</pre>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <a href="/compare/" lang="en" hreflang="en">English</a>
+  <p>Windows x64, лицензия MIT</p>
+  <a class="button" href="https://github.com/TimmeitX48/PytoPyx/releases/latest">Скачать</a>
+</footer>
+</body>
+</html>

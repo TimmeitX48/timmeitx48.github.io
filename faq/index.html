@@ -69,6 +69,14 @@
       },
       {
         "@type": "Question",
+        "name": "How is it different from Nuitka and PyInstaller?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PyInstaller packs your program without compiling it. Nuitka compiles the whole program, libraries included, and can make a single .exe. PytoPyx compiles your own modules through Cython and lets you see and edit the .pyx. Comparison with measurements."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Do I need a C compiler?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -80,7 +88,7 @@
         "name": "Which Python versions are supported?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The downloads include Python 3.12 and build for it. You do not need to install Python. If you run PytoPyx from source, use Python 3.9 or newer."
+          "text": "The downloads include Python 3.12 and build for it. You do not need to install Python. If you run PytoPyx from source, use Python 3.10 or newer."
         }
       },
       {
@@ -141,6 +149,7 @@
   <strong><a href="/">PytoPyx</a></strong>
   <a href="/python-to-exe/">Python to exe</a>
   <a href="/py-to-pyd/">.py to .pyd</a>
+  <a href="/compare/">Comparison</a>
   <a href="/faq/" aria-current="page">FAQ</a>
   <a href="https://github.com/TimmeitX48/PytoPyx#readme">Documentation</a>
   <a href="https://github.com/TimmeitX48/PytoPyx">GitHub</a>
@@ -201,6 +210,15 @@ def sum_indices(n):
 
   <div class="row">
     <div>
+<h2>How is it different from Nuitka and PyInstaller?</h2>
+    </div>
+    <div>
+<p>PyInstaller packs your program without compiling it. Nuitka compiles the whole program, libraries included, and can make a single .exe. PytoPyx compiles your own modules through Cython and lets you see and edit the .pyx. <a href="/compare/">Comparison with measurements</a>.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
 <h2>Do I need a C compiler?</h2>
     </div>
     <div>
@@ -213,7 +231,7 @@ def sum_indices(n):
 <h2>Which Python versions are supported?</h2>
     </div>
     <div>
-<p>The downloads include Python 3.12 and build for it. You do not need to install Python. If you run PytoPyx from source, use Python 3.9 or newer.</p>
+<p>The downloads include Python 3.12 and build for it. You do not need to install Python. If you run PytoPyx from source, use Python 3.10 or newer.</p>
     </div>
   </div>
 
