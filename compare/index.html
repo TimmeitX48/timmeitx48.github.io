@@ -88,9 +88,9 @@
 <table class="wide">
 <thead><tr><td></td><th scope="col">PytoPyx</th><th scope="col">PyInstaller</th><th scope="col">Nuitka</th></tr></thead>
 <tbody>
-<tr><th scope="row">Sum of floats</th><td>×65</td><td>×1</td><td>×1.9</td></tr>
+<tr><th scope="row">Sum of floats</th><td>×70</td><td>×1</td><td>×1.9</td></tr>
 <tr><th scope="row">Counting primes</th><td>×2.7</td><td>×0.9</td><td>×2.2</td></tr>
-<tr><th scope="row">Mandelbrot set</th><td>×47</td><td>×1</td><td>×1</td></tr>
+<tr><th scope="row">Mandelbrot set</th><td>×55</td><td>×1</td><td>×1</td></tr>
 </tbody></table><p class="muted">Speed compared with the same code in Python 3.12. More is better.</p>
     </div>
   </div>
@@ -140,9 +140,9 @@
     </div>
     <div>
 <ul>
-<li>PytoPyx 2.3.0 with gcc 16.1 (build time, size and startup: 2.2.2), PyInstaller 6.22.3, Nuitka 4.4.4 with the Visual C++ compiler. Default settings, each program built into a folder.</li>
+<li>PytoPyx 2.6.0 with gcc 16.1 (build time, size and startup: 2.2.2), PyInstaller 6.22.3, Nuitka 4.4.4 with the Visual C++ compiler. Default settings, each program built into a folder.</li>
 <li>Python 3.12.0, Windows 11, Ryzen 5 5500.</li>
-<li>Speed is the best of 9 runs. Startup is the median of 22 runs; Python itself takes 44 ms.</li>
+<li>Speed is the best run: of 9 for PyInstaller and Nuitka, of 750 short ones for PytoPyx. Startup is the median of 22 runs; Python itself takes 44 ms.</li>
 <li>The code has no type annotations. The functions:</li>
 </ul><pre>def sum_indices(n):
     total = 0.0

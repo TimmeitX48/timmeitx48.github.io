@@ -88,9 +88,9 @@
 <table class="wide">
 <thead><tr><td></td><th scope="col">PytoPyx</th><th scope="col">PyInstaller</th><th scope="col">Nuitka</th></tr></thead>
 <tbody>
-<tr><th scope="row">Сумма float</th><td>×65</td><td>×1</td><td>×1,9</td></tr>
+<tr><th scope="row">Сумма float</th><td>×70</td><td>×1</td><td>×1,9</td></tr>
 <tr><th scope="row">Подсчёт простых чисел</th><td>×2,7</td><td>×0,9</td><td>×2,2</td></tr>
-<tr><th scope="row">Множество Мандельброта</th><td>×47</td><td>×1</td><td>×1</td></tr>
+<tr><th scope="row">Множество Мандельброта</th><td>×55</td><td>×1</td><td>×1</td></tr>
 </tbody></table><p class="muted">Скорость относительно того же кода в Python 3.12. Чем больше, тем лучше.</p>
     </div>
   </div>
@@ -140,9 +140,9 @@
     </div>
     <div>
 <ul>
-<li>PytoPyx 2.3.0 с gcc 16.1 (время сборки, размер и запуск: 2.2.2), PyInstaller 6.22.3, Nuitka 4.4.4 с компилятором Visual C++. Настройки по умолчанию, сборка в папку.</li>
+<li>PytoPyx 2.6.0 с gcc 16.1 (время сборки, размер и запуск: 2.2.2), PyInstaller 6.22.3, Nuitka 4.4.4 с компилятором Visual C++. Настройки по умолчанию, сборка в папку.</li>
 <li>Python 3.12.0, Windows 11, Ryzen 5 5500.</li>
-<li>Скорость: лучший из 9 запусков. Время запуска: медиана 22 запусков, сам Python запускается за 44 мс.</li>
+<li>Скорость: лучший запуск, из 9 для PyInstaller и Nuitka, из 750 коротких для PytoPyx. Время запуска: медиана 22 запусков, сам Python запускается за 44 мс.</li>
 <li>В коде нет аннотаций типов. Функции:</li>
 </ul><pre>def sum_indices(n):
     total = 0.0
